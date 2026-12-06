@@ -13,7 +13,7 @@ CREATE EXTENSION IF NOT EXISTS pg_net;
 -- Queue drainer safety net. webhook-wsender already fires process-message
 -- immediately on each inbound message; this catches anything left behind.
 SELECT cron.schedule(
-  'drain-message-queue-agent',
+  'drain-message-queue',
   '* * * * *',
   $$
   SELECT net.http_post(
@@ -26,7 +26,7 @@ SELECT cron.schedule(
 
 -- Order follow-ups + inactivity follow-ups.
 SELECT cron.schedule(
-  'send-followups-agent',
+  'send-followups',
   '*/5 * * * *',
   $$
   SELECT net.http_post(
