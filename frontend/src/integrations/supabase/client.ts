@@ -11,7 +11,8 @@ if (!SUPABASE_URL || !SUPABASE_ANON_KEY) {
   );
 }
 
-export const supabase = createClient<Database>(SUPABASE_URL, SUPABASE_ANON_KEY, {
+export const supabase = createClient<Database, "agent">(SUPABASE_URL, SUPABASE_ANON_KEY, {
+  db: { schema: "agent" },
   auth: {
     storage: localStorage,
     persistSession: true,
